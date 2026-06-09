@@ -15,11 +15,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <!-- React 18 + Framer Motion via CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/framer-motion@11/dist/framer-motion.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/framer-motion@11.3.31/dist/framer-motion.js"></script>
   <!-- Babel for JSX -->
-  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.24.7/babel.min.js"></script>
 
   <style>
     @import url('https://db.onlinewebfonts.com/c/e66905e07608167a84e6ad52f638c3c6?family=Helvetica+Now+Var');
@@ -1114,14 +1114,14 @@
   <div id="root"></div>
 
   <script type="text/babel">
-    const { motion, useScroll, useTransform, AnimatePresence } = window.FramerMotion;
+    // framer-motion UMD exports as window.Motion
+    const { motion, AnimatePresence } = window.Motion;
     const { useState, useEffect, useRef } = React;
 
     /* ========== FadeUp Component ========== */
-    function FadeUp({ children, delay = 0, duration = 0.7, y = 24, className, style, as = 'div', once = true }) {
-      const Tag = motion[as];
+    function FadeUp({ children, delay = 0, duration = 0.7, y = 24, className, style, once = true }) {
       return (
-        <Tag
+        <motion.div
           className={className}
           style={style}
           initial={{ opacity: 0, y }}
@@ -1130,7 +1130,7 @@
           transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
         >
           {children}
-        </Tag>
+        </motion.div>
       );
     }
 
