@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en" itemscope itemtype="http://schema.org/Place">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thanganahalli Shri Annapoorneshwari Mata Temple</title>
+  <meta name="description" content="Thanganahalli Shri Annapoorneshwari Mata — a sacred Hindu temple in Karnataka, India. Discover its divine heritage, timings, gallery, and how to visit." />
+  <meta property="og:title" content="Thanganahalli Shri Annapoorneshwari Mata Temple" />
+  <meta property="og:description" content="A sacred Hindu temple nestled in the serene landscapes of Karnataka, India." />
+  <meta itemprop="name" content="Thanganahalli Shri Annapoorneshwari Mata" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- React 18 + Framer Motion via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/framer-motion@11/dist/framer-motion.js"></script>
+  <!-- Babel for JSX -->
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7/babel.min.js"></script>
+
+  <style>
+    @import url('https://db.onlinewebfonts.com/c/e66905e07608167a84e6ad52f638c3c6?family=Helvetica+Now+Var');
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --gold-dark: #8B6914;
+      --crimson: #8B1A1A;
+      --crimson-light: #C0392B;
+      --deep: #0A0704;
+      --warm-dark: #110C07;
+      --text-light: rgba(255,255,255,0.92);
+      --text-muted: rgba(255,255,255,0.6);
+      --text-gold: #E8C97A;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--deep);
+      color: var(--text-light);
+      overflow-x: hidden;
+    }
+
+    /* Fixed background video */
+    #bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    #bg-video-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 1;
+      background: linear-gradient(
+        to bottom,
+        rgba(10,7,4,0.45) 0%,
+        rgba(10,7,4,0.2) 40%,
+        rgba(10,7,4,0.55) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* All content above video */
+    #root {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      transition: all 0.4s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(10,7,4,0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      padding: 14px 40px;
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .nav-logo-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+    }
+
+    .nav-logo-sub {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      color: rgba(232,201,122,0.6);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold-light) !important;
+      padding: 9px 22px !important;
+      border-radius: 2px;
+      font-size: 10px !important;
+      letter-spacing: 0.2em !important;
+      cursor: pointer;
+      transition: all 0.3s ease !important;
+    }
+
+    .nav-cta:hover {
+      background: rgba(201,168,76,0.12) !important;
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    /* ====== HERO SECTION ====== */
+    #hero {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 70px 32px 32px 32px;
+      scroll-snap-align: start;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: 720px;
+    }
+
+    .hero-tag {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .hero-tag-line {
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-tag-text {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 7vw, 92px);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      color: #fff;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2em;
+    }
+
+    .hero-heading .word {
+      display: inline-block;
+    }
+
+    .hero-heading-gold {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    .hero-sub {
+      margin-top: 28px;
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.8);
+      max-width: 420px;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-actions {
+      margin-top: 40px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #0A0704;
+      border: none;
+      padding: 14px 32px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: rgba(255,255,255,0.85);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 14px 32px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-scroll-text {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(201,168,76,0.7), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.2); }
+    }
+
+    /* ====== DIVIDER SECTION ====== */
+    .section-divider {
+      background: var(--warm-dark);
+      padding: 80px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-divider::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+
+    .stat-item {
+      text-align: center;
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 300;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-top: 8px;
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 60px;
+      background: rgba(201,168,76,0.2);
+    }
+
+    /* ====== ABOUT SECTION ====== */
+    #about {
+      background: var(--warm-dark);
+      padding: 100px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .about-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .about-label-line {
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .about-label-text {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .about-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 400;
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 28px;
+    }
+
+    .about-heading em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .about-text {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 20px;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 36px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: 4px;
+      background: rgba(201,168,76,0.03);
+      transition: all 0.3s ease;
+    }
+
+    .feature-item:hover {
+      border-color: rgba(201,168,76,0.35);
+      background: rgba(201,168,76,0.07);
+    }
+
+    .feature-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .feature-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .feature-desc {
+      font-size: 12px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.5;
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+
+    .about-image-main {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .about-image-badge {
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      background: var(--gold);
+      color: #0A0704;
+      padding: 20px 24px;
+      border-radius: 4px;
+    }
+
+    .about-image-badge-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .about-image-badge-text {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .about-image-decor {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 60px;
+      height: 60px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      opacity: 0.4;
+    }
+
+    /* ====== VIDEO HERO SECTION (as spec'd) ====== */
+    #ai-section {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 70px 32px 32px 32px;
+      scroll-snap-align: start;
+    }
+
+    #ai-section-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(10,7,4,0.72) 0%, rgba(10,7,4,0.3) 60%, rgba(10,7,4,0.5) 100%);
+      z-index: 0;
+    }
+
+    .ai-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: 720px;
+    }
+
+    .ai-heading {
+      font-size: clamp(26px, 3vw, 42px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: #fff;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25em;
+    }
+
+    .ai-heading span {
+      display: inline-block;
+    }
+
+    .ai-sub {
+      margin-top: 24px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.85);
+      max-width: 260px;
+    }
+
+    /* ====== GALLERY SECTION ====== */
+    #gallery {
+      background: #0A0704;
+      padding: 100px 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-label-line {
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-label-text {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 4vw, 50px);
+      font-weight: 400;
+      color: #fff;
+      line-height: 1.15;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: auto;
+      gap: 12px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .gallery-item:first-child {
+      grid-column: 1 / 2;
+      grid-row: 1 / 3;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      min-height: 260px;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,7,4,0.85) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+    }
+
+    .gallery-item:hover .gallery-item-overlay {
+      opacity: 1;
+    }
+
+    .gallery-item-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 400;
+      color: #fff;
+    }
+
+    /* ====== TIMINGS SECTION ====== */
+    #timings {
+      background: var(--warm-dark);
+      padding: 100px 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    #timings::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(201,168,76,0.3), transparent);
+    }
+
+    .timings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .timing-card {
+      background: rgba(201,168,76,0.04);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 4px;
+      padding: 32px 28px;
+      text-align: center;
+      transition: all 0.4s ease;
+    }
+
+    .timing-card:hover {
+      border-color: rgba(201,168,76,0.4);
+      background: rgba(201,168,76,0.08);
+      transform: translateY(-4px);
+    }
+
+    .timing-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+
+    .timing-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .timing-time {
+      font-size: 13px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.05em;
+    }
+
+    .timing-desc {
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+      margin-top: 8px;
+      font-weight: 300;
+    }
+
+    /* ====== MAP SECTION ====== */
+    #visit {
+      background: #0A0704;
+      padding: 100px 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+      margin-top: 60px;
+    }
+
+    .map-container {
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 420px;
+      border: none;
+      display: block;
+      filter: grayscale(20%) saturate(0.8);
+    }
+
+    .visit-info {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .info-block {
+      border-left: 2px solid rgba(201,168,76,0.3);
+      padding-left: 20px;
+    }
+
+    .info-block-title {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .info-block-content {
+      font-size: 15px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.6;
+    }
+
+    .info-block-content a {
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+
+    .info-block-content a:hover {
+      text-decoration: underline;
+    }
+
+    /* ====== FESTIVAL SECTION ====== */
+    #festivals {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 80px;
+      scroll-snap-align: start;
+    }
+
+    #festivals-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('temple_festival.png');
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+    }
+
+    #festivals-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,7,4,0.92) 0%, rgba(10,7,4,0.3) 60%, transparent 100%);
+      z-index: 1;
+    }
+
+    .festivals-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    .festivals-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 68px);
+      font-weight: 300;
+      line-height: 1.05;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .festivals-heading em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .festivals-sub {
+      font-size: 15px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.75);
+      max-width: 480px;
+      line-height: 1.75;
+      margin-bottom: 32px;
+    }
+
+    .festivals-tags {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .festival-tag {
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold-light);
+      padding: 8px 18px;
+      border-radius: 2px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      background: #050402;
+      padding: 60px 80px 40px;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .footer-brand {
+      max-width: 300px;
+    }
+
+    .footer-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .footer-brand-desc {
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.7;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 60px;
+    }
+
+    .footer-col-title {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .footer-col-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col-links a {
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-col-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-location {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* Decorative Om symbol */
+    .om-symbol {
+      font-size: 14px;
+      color: var(--gold);
+    }
+
+    /* Golden ornamental divider */
+    .ornament {
+      text-align: center;
+      color: var(--gold);
+      font-size: 22px;
+      opacity: 0.5;
+      margin: 8px 0;
+      letter-spacing: 12px;
+    }
+
+    /* Mobile */
+    @media (max-width: 900px) {
+      nav {
+        padding: 16px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      #hero, #ai-section, #festivals {
+        padding: 90px 18px 32px 18px;
+      }
+
+      #about {
+        grid-template-columns: 1fr;
+        padding: 60px 24px;
+        gap: 40px;
+      }
+
+      .about-image-main {
+        height: 320px;
+      }
+
+      .about-image-badge {
+        bottom: -10px;
+        left: -10px;
+        padding: 14px 18px;
+      }
+
+      .section-divider {
+        padding: 48px 24px;
+        justify-content: center;
+      }
+
+      .stat-divider {
+        display: none;
+      }
+
+      .timings-grid {
+        grid-template-columns: 1fr;
+        padding: 0;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-item:first-child {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      #timings, #visit, footer {
+        padding: 60px 24px;
+      }
+
+      .visit-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #festivals {
+        padding: 90px 24px 48px;
+      }
+
+      .footer-top {
+        flex-direction: column;
+      }
+
+      .footer-links {
+        gap: 32px;
+        flex-wrap: wrap;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed background video -->
+  <video id="bg-video" autoplay muted loop playsinline>
+    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260514_135830_bb6491d1-9b66-4aec-9722-13b4dfe3fb46.mp4" type="video/mp4" />
+  </video>
+  <div id="bg-video-overlay"></div>
+
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { motion, useScroll, useTransform, AnimatePresence } = window.FramerMotion;
+    const { useState, useEffect, useRef } = React;
+
+    /* ========== FadeUp Component ========== */
+    function FadeUp({ children, delay = 0, duration = 0.7, y = 24, className, style, as = 'div', once = true }) {
+      const Tag = motion[as];
+      return (
+        <Tag
+          className={className}
+          style={style}
+          initial={{ opacity: 0, y }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once, amount: 0.2 }}
+          transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {children}
+        </Tag>
+      );
+    }
+
+    /* ========== Navbar ========== */
+    function Navbar() {
+      const [scrolled, setScrolled] = useState(false);
+
+      useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 60);
+        window.addEventListener('scroll', onScroll);
+        return () => window.removeEventListener('scroll', onScroll);
+      }, []);
+
+      return (
+        <motion.nav
+          className={scrolled ? 'scrolled' : ''}
+          initial={{ y: -80, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="nav-logo">
+            <span className="nav-logo-main">ಶ್ರೀ ಅನ್ನಪೂರ್ಣೇಶ್ವರಿ</span>
+            <span className="nav-logo-sub">Thanganahalli • Karnataka</span>
+          </div>
+          <ul className="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#timings">Timings</a></li>
+            <li><a href="#festivals">Festivals</a></li>
+            <li><a href="#visit" className="nav-cta">Visit Now</a></li>
+          </ul>
+        </motion.nav>
+      );
+    }
+
+    /* ========== Hero Section ========== */
+    function HeroSection() {
+      const words = ["Shri", "Annapoorneshwari", "Mata"];
+      const subWords = ["Thanganahalli"];
+
+      return (
+        <section id="hero">
+          <div className="hero-content">
+            <FadeUp delay={0.1}>
+              <div className="hero-tag">
+                <div className="hero-tag-line" />
+                <span className="hero-tag-text">ॐ Sacred Temple · Karnataka, India</span>
+              </div>
+            </FadeUp>
+
+            <h1 className="hero-heading">
+              {["Shri", "Annapoorneshwari", "Mata"].map((word, i) => (
+                <motion.span
+                  key={word}
+                  className={`word ${i === 1 ? 'hero-heading-gold' : ''}`}
+                  initial={{ opacity: 0, y: 32 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.9,
+                    delay: 0.3 + i * 0.12,
+                    ease: [0.22, 1, 0.36, 1]
+                  }}
+                >
+                  {word}
+                </motion.span>
+              ))}
+            </h1>
+
+            <FadeUp delay={0.72} y={24}>
+              <p className="hero-sub">
+                A divine abode of Goddess Annapoorneshwari — bestower of nourishment and prosperity — nestled in the serene village of Thanganahalli, Karnataka.
+              </p>
+            </FadeUp>
+
+            <FadeUp delay={0.9} y={20}>
+              <div className="hero-actions">
+                <a href="#about" className="btn-primary">
+                  ✦ Discover the Temple
+                </a>
+                <a href="#visit" className="btn-outline">
+                  Get Directions ↗
+                </a>
+              </div>
+            </FadeUp>
+          </div>
+
+          <div className="hero-scroll">
+            <span className="hero-scroll-text">Scroll</span>
+            <div className="hero-scroll-line" />
+          </div>
+        </section>
+      );
+    }
+
+    /* ========== Stats Divider ========== */
+    function StatsDivider() {
+      const stats = [
+        { num: "5+", label: "Centuries of Heritage" },
+        { num: "365", label: "Days Open" },
+        { num: "3", label: "Daily Sevas" },
+        { num: "1000+", label: "Annual Devotees" },
+      ];
+
+      return (
+        <div className="section-divider">
+          {stats.map((s, i) => (
+            <React.Fragment key={s.label}>
+              <FadeUp className="stat-item" delay={0.1 + i * 0.1}>
+                <div className="stat-number">{s.num}</div>
+                <div className="stat-label">{s.label}</div>
+              </FadeUp>
+              {i < stats.length - 1 && <div className="stat-divider" />}
+            </React.Fragment>
+          ))}
+        </div>
+      );
+    }
+
+    /* ========== About Section ========== */
+    function AboutSection() {
+      return (
+        <section id="about">
+          <div>
+            <FadeUp>
+              <div className="about-label">
+                <div className="about-label-line" />
+                <span className="about-label-text">Our Sacred Heritage</span>
+              </div>
+            </FadeUp>
+
+            <FadeUp delay={0.1}>
+              <h2 className="about-heading">
+                The Divine Goddess<br />
+                of <em>Nourishment & Grace</em>
+              </h2>
+            </FadeUp>
+
+            <FadeUp delay={0.2}>
+              <p className="about-text">
+                Shri Annapoorneshwari — literally meaning "She who nourishes all creation" — is a manifestation of Parvati, the divine mother. At Thanganahalli, the goddess is worshipped as the eternal provider of <em>Anna</em> (food) and <em>Purna</em> (abundance), blessing all who seek her grace.
+              </p>
+            </FadeUp>
+
+            <FadeUp delay={0.3}>
+              <p className="about-text">
+                The temple, situated at coordinates 13.4048°N, 77.2310°E in Karnataka, is revered by generations of local families and pilgrims alike. Its architecture reflects the rich Dravidian tradition, adorned with intricate stone carvings and vibrant gopuram sculptures.
+              </p>
+            </FadeUp>
+
+            <FadeUp delay={0.4}>
+              <div className="about-features">
+                {[
+                  { icon: "🕉️", title: "Daily Abhishekam", desc: "Sacred water & milk offering to the deity each morning" },
+                  { icon: "🪔", title: "Kumkumarchana", desc: "Auspicious vermilion offering with 108 names" },
+                  { icon: "🌺", title: "Pushpa Seva", desc: "Floral decorations with fresh jasmine & marigold" },
+                  { icon: "🍚", title: "Anna Prasadam", desc: "Free meals offered to all devotees after pooja" },
+                ].map(f => (
+                  <div className="feature-item" key={f.title}>
+                    <div className="feature-icon">{f.icon}</div>
+                    <div>
+                      <div className="feature-title">{f.title}</div>
+                      <div className="feature-desc">{f.desc}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </FadeUp>
+          </div>
+
+          <FadeUp delay={0.2} style={{ position: 'relative' }}>
+            <div className="about-image-wrap">
+              <img className="about-image-main" src="temple_hero.png" alt="Thanganahalli Shri Annapoorneshwari Mata Temple exterior" />
+              <div className="about-image-badge">
+                <div className="about-image-badge-num">ॐ</div>
+                <div className="about-image-badge-text">Sacred Abode</div>
+              </div>
+              <div className="about-image-decor" />
+            </div>
+          </FadeUp>
+        </section>
+      );
+    }
+
+    /* ========== AI Section (spec'd video hero) ========== */
+    function AISection() {
+      const words = "WE CELEBRATE DIVINE DEVOTION & SACRED TRADITIONS.".split(" ");
+
+      return (
+        <section id="ai-section">
+          <div id="ai-section-overlay" />
+          <div className="ai-content">
+            <h2 className="ai-heading">
+              {words.map((word, i) => (
+                <motion.span
+                  key={i}
+                  initial={{ opacity: 0, y: 32 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.7,
+                    delay: 0.15 + i * 0.08,
+                    ease: [0.22, 1, 0.36, 1]
+                  }}
+                >
+                  {word}
+                </motion.span>
+              ))}
+            </h2>
+
+            <motion.p
+              className="ai-sub"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.7, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            >
+              We provide all-in-one sacred services for devotees — daily darshan, seva bookings, and spiritual guidance in one place.
+            </motion.p>
+          </div>
+        </section>
+      );
+    }
+
+    /* ========== Gallery Section ========== */
+    function GallerySection() {
+      const photos = [
+        { src: "temple_hero.png", label: "Temple Exterior at Dusk" },
+        { src: "temple_interior.png", label: "Inner Sanctum" },
+        { src: "temple_festival.png", label: "Festival Night" },
+        { src: "temple_surroundings.png", label: "Sacred Surroundings" },
+      ];
+
+      return (
+        <section id="gallery">
+          <FadeUp className="section-header">
+            <div className="section-label">
+              <div className="section-label-line" />
+              <span className="section-label-text">Divine Gallery</span>
+              <div className="section-label-line" />
+            </div>
+            <h2 className="section-title">
+              Glimpses of the <em>Sacred</em>
+            </h2>
+          </FadeUp>
+
+          <div className="gallery-grid">
+            {photos.map((photo, i) => (
+              <FadeUp
+                key={photo.src}
+                className="gallery-item"
+                delay={0.1 + i * 0.08}
+              >
+                <img src={photo.src} alt={photo.label} loading="lazy" />
+                <div className="gallery-item-overlay">
+                  <span className="gallery-item-label">{photo.label}</span>
+                </div>
+              </FadeUp>
+            ))}
+          </div>
+        </section>
+      );
+    }
+
+    /* ========== Timings Section ========== */
+    function TimingsSection() {
+      const sevas = [
+        { icon: "🌅", name: "Pratah Pooja", time: "6:00 AM — 8:00 AM", desc: "Morning ablutions & Abhishekam" },
+        { icon: "☀️", name: "Madhyahna Pooja", time: "11:00 AM — 12:30 PM", desc: "Midday offerings & Arati" },
+        { icon: "🌙", name: "Sandhya Pooja", time: "6:30 PM — 8:00 PM", desc: "Evening darshan & Deepa Arati" },
+      ];
+
+      return (
+        <section id="timings">
+          <FadeUp className="section-header">
+            <div className="section-label">
+              <div className="section-label-line" />
+              <span className="section-label-text">Temple Timings</span>
+              <div className="section-label-line" />
+            </div>
+            <h2 className="section-title">
+              Daily <em>Seva</em> Schedule
+            </h2>
+          </FadeUp>
+
+          <div className="timings-grid">
+            {sevas.map((seva, i) => (
+              <FadeUp key={seva.name} delay={0.1 + i * 0.12} className="timing-card">
+                <div className="timing-icon">{seva.icon}</div>
+                <div className="timing-name">{seva.name}</div>
+                <div className="timing-time">{seva.time}</div>
+                <div className="timing-desc">{seva.desc}</div>
+              </FadeUp>
+            ))}
+          </div>
+
+          <FadeUp delay={0.5} style={{ textAlign: 'center', marginTop: '48px' }}>
+            <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.35)', letterSpacing: '0.06em' }}>
+              Temple remains open all 365 days of the year. Special timings during festivals.
+            </p>
+          </FadeUp>
+        </section>
+      );
+    }
+
+    /* ========== Festival Section ========== */
+    function FestivalSection() {
+      const festivals = [
+        "Navaratri", "Diwali", "Ugadi", "Sankranti", "Annapoorna Jayanti",
+      ];
+
+      return (
+        <section id="festivals">
+          <div id="festivals-bg" />
+          <div id="festivals-overlay" />
+          <div className="festivals-content">
+            <FadeUp>
+              <div className="about-label">
+                <div className="about-label-line" />
+                <span className="about-label-text" style={{ color: '#E8C97A' }}>Celebrations</span>
+              </div>
+            </FadeUp>
+            <FadeUp delay={0.1}>
+              <h2 className="festivals-heading">
+                Sacred <em>Festivals</em><br />& Celebrations
+              </h2>
+            </FadeUp>
+            <FadeUp delay={0.25}>
+              <p className="festivals-sub">
+                The temple comes alive with divine energy during festivals. Thousands of devotees gather to witness the grand rituals, music, and the illumination of thousands of lamps in the goddess's honor.
+              </p>
+            </FadeUp>
+            <FadeUp delay={0.4}>
+              <div className="festivals-tags">
+                {festivals.map(f => (
+                  <span className="festival-tag" key={f}>{f}</span>
+                ))}
+              </div>
+            </FadeUp>
+          </div>
+        </section>
+      );
+    }
+
+    /* ========== Visit / Map Section ========== */
+    function VisitSection() {
+      return (
+        <section id="visit">
+          <FadeUp className="section-header">
+            <div className="section-label">
+              <div className="section-label-line" />
+              <span className="section-label-text">Plan Your Visit</span>
+              <div className="section-label-line" />
+            </div>
+            <h2 className="section-title">
+              Find Us in <em>Thanganahalli</em>
+            </h2>
+          </FadeUp>
+
+          <div className="visit-grid">
+            <FadeUp delay={0.1} className="map-container">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3881.1221924113993!2d77.2310415!3d13.4047599!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bb1cd136157c463%3A0xa50ccf0d712bf4b4!2sThanganahalli%20Shri%20Annapoorneshwari%20Mata!5e0!3m2!1sen!2sin!4v1699000000000"
+                title="Thanganahalli Shri Annapoorneshwari Mata location map"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </FadeUp>
+
+            <FadeUp delay={0.2} className="visit-info">
+              <div className="info-block">
+                <div className="info-block-title">📍 Address</div>
+                <div className="info-block-content">
+                  Thanganahalli Shri Annapoorneshwari Mata<br />
+                  Thanganahalli Village, Karnataka<br />
+                  India — 13.4048°N, 77.2310°E
+                </div>
+              </div>
+
+              <div className="info-block">
+                <div className="info-block-title">🕐 Temple Hours</div>
+                <div className="info-block-content">
+                  Open Daily · 6:00 AM to 8:30 PM<br />
+                  All days including holidays
+                </div>
+              </div>
+
+              <div className="info-block">
+                <div className="info-block-title">🚗 How to Reach</div>
+                <div className="info-block-content">
+                  From Bangalore: ~70 km via NH648<br />
+                  From Tumkur: ~35 km via State Highway<br />
+                  Nearest town: Madhugiri<br />
+                  <a href="https://maps.app.goo.gl/H5JkXxDDLPxYms7k7" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
+                </div>
+              </div>
+
+              <div className="info-block">
+                <div className="info-block-title">📞 Contact</div>
+                <div className="info-block-content">
+                  Temple Office: Available on-site<br />
+                  Best time to visit: Early morning pooja (6–8 AM)
+                </div>
+              </div>
+
+              <a
+                href="https://maps.app.goo.gl/H5JkXxDDLPxYms7k7"
+                className="btn-primary"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ alignSelf: 'flex-start', marginTop: '8px' }}
+              >
+                ✦ Get Directions
+              </a>
+            </FadeUp>
+          </div>
+        </section>
+      );
+    }
+
+    /* ========== Footer ========== */
+    function Footer() {
+      return (
+        <footer>
+          <div className="footer-top">
+            <div className="footer-brand">
+              <div className="footer-brand-name">ಶ್ರೀ ಅನ್ನಪೂರ್ಣೇಶ್ವರಿ ಮಾತಾ</div>
+              <div className="ornament">✦ ॐ ✦</div>
+              <div className="footer-brand-desc">
+                Thanganahalli Shri Annapoorneshwari Mata Temple — a place of peace, devotion, and divine grace in the heart of Karnataka, India.
+              </div>
+            </div>
+
+            <div className="footer-links">
+              <div>
+                <div className="footer-col-title">Explore</div>
+                <ul className="footer-col-links">
+                  <li><a href="#about">About the Temple</a></li>
+                  <li><a href="#gallery">Photo Gallery</a></li>
+                  <li><a href="#timings">Timings & Sevas</a></li>
+                  <li><a href="#festivals">Festivals</a></li>
+                </ul>
+              </div>
+              <div>
+                <div className="footer-col-title">Visit</div>
+                <ul className="footer-col-links">
+                  <li><a href="#visit">Directions</a></li>
+                  <li><a href="https://maps.app.goo.gl/H5JkXxDDLPxYms7k7" target="_blank" rel="noopener noreferrer">Google Maps</a></li>
+                  <li><a href="#timings">Pooja Schedule</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div className="footer-bottom">
+            <span className="footer-copy">© 2026 Thanganahalli Shri Annapoorneshwari Mata · All rights reserved</span>
+            <div className="footer-location">
+              <span>📍</span>
+              <span>Thanganahalli, Karnataka, India</span>
+            </div>
+          </div>
+        </footer>
+      );
+    }
+
+    /* ========== Main App ========== */
+    function App() {
+      return (
+        <>
+          <Navbar />
+          <HeroSection />
+          <StatsDivider />
+          <AboutSection />
+          <AISection />
+          <GallerySection />
+          <TimingsSection />
+          <FestivalSection />
+          <VisitSection />
+          <Footer />
+        </>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
